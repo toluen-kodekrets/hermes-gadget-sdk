@@ -733,7 +733,7 @@ extern "C" void app_main(void) {
     if (key == "wifi_ssid" || key == "wifi_pass") app.close_wifi_setup();
     if (key == "wifi_ssid" || key == "wifi_pass" || key == "wifi_nets") g_wifi.networks_changed();
     if (key == "touch_cancel") apply_touch_cancel();
-    if (key == "clock") g_time.set_wanted(app.clock_enabled());
+    if (key == "clock") g_time.set_wanted(true);  // the top bar always shows the time
     if (key == "timezone") g_time.apply_timezone(g_storage);
 #if !CONFIG_HG_BOARD_ESP32_CYD
     if (key == "touch_wake") g_touch.set_wakes(app.touch_wake());
@@ -792,7 +792,7 @@ extern "C" void app_main(void) {
 #if !CONFIG_HG_BOARD_ESP32_CYD
   g_touch.set_wakes(app.touch_wake());
 #endif
-  g_time.set_wanted(app.clock_enabled());  // SNTP only while the clock face is on
+  g_time.set_wanted(true);  // SNTP always: the top bar shows the time of day
   hgp::console::begin();
 
 #if !CONFIG_HG_BOARD_ESP32_CYD

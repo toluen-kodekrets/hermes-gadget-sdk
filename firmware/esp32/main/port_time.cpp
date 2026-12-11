@@ -59,7 +59,7 @@ void TimePort::begin(const RtcConfig& cfg, i2c_master_bus_handle_t bus, hg::Stor
 
 void TimePort::apply_timezone(hg::Storage& storage) {
   auto stored = storage.get("timezone");
-  const std::string tz = stored && !stored->empty() ? *stored : "UTC0";
+  const std::string tz = stored && !stored->empty() ? *stored : "CET-1CEST,M3.5.0,M10.5.0/3";  // Europe/Oslo
   setenv("TZ", tz.c_str(), 1);
   tzset();
   ESP_LOGI(TAG, "timezone %s", tz.c_str());

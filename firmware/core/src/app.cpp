@@ -2899,7 +2899,8 @@ void App::update_model() {
   // A recording held through a lost connection keeps its screen over the connecting ones.
   const bool held = recording_held() && (mode_ == Mode::Listening || mode_ == Mode::Thinking);
   if (mode_ != Mode::Responding) reply_shown_ = false;
-  m.title = name_;
+  // Felix: the time of day in the top bar instead of the device name, once known.
+  m.title = wall_valid_ ? clock_time_text(wall_, clock_24h_) : name_;
   m.lang = lang_;
   m.code.clear();
   m.clock_time.clear();
