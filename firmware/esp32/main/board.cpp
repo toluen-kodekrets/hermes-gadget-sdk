@@ -1773,6 +1773,9 @@ BoardConfig make() {
   b.lcd.enabled = true;
   b.lcd.width = 720;
   b.lcd.height = 720;
+  // The glass scans right-to-left: mirror the picture in software. Touch is
+  // left as reported (physical coordinates), as on the 7B.
+  b.lcd.mirror_x = true;
   b.lcd.backlight = 26;
   b.lcd.backlight_invert = true;
   b.lcd.backlight_onoff = true;  // LEDC faults on P4 v1.3 with ESP-IDF 6.1
