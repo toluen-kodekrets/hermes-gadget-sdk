@@ -443,6 +443,9 @@ bool DsiDisplay::begin(const LcdConfig& cfg, const DsiPanelConfig& dsi) {
     st7703_vendor_config_t vendor = {};
     vendor.init_cmds = kSt7703_86InitCmds;
     vendor.init_cmds_size = sizeof(kSt7703_86InitCmds) / sizeof(kSt7703_86InitCmds[0]);
+    // Waveshare's own BSP (4B, same glass) sends the whole sequence before the
+    // DPI video stream starts; init in video mode left this panel black.
+    vendor.init_in_command_mode = true;
     vendor.mipi_config.dsi_bus = bus_;
     vendor.mipi_config.dpi_config = &dpi;
     panel_cfg.vendor_config = &vendor;
