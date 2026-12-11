@@ -1784,7 +1784,10 @@ BoardConfig make() {
   b.lcd.dsi.dpi_clock_mhz = 38;
   b.lcd.dsi.ldo_channel = 3;
   b.lcd.dsi.ldo_voltage_mv = 2500;
-  b.lcd.dsi.use_dma2d = false;  // as the 3.4C on rev 1.3 (#292)
+  // DMA2D + auto PHY clock, as the Tab5 (same P4 v1.3, IDF 6.1) and ESPHome:
+  // the 3.4C's CPU-copy/default-clock settings left this glass black (backlight on).
+  b.lcd.dsi.use_dma2d = true;
+  b.lcd.dsi.phy_clk_auto = true;
   b.lcd.dsi.hsync_pulse_width = 20;
   b.lcd.dsi.hsync_back_porch = 50;
   b.lcd.dsi.hsync_front_porch = 50;
