@@ -119,6 +119,10 @@ struct LcdConfig {
   // The port reserves that band from an early constructor and the UI draws the
   // screen in bands of that size (Display::framebuffer_rows).
   uint16_t frame_rows = 0;
+  // Drive the backlight pin as a plain on/off GPIO instead of LEDC PWM (DsiDisplay).
+  // ESP-IDF 6.1's LEDC driver faults writing the gamma RAM on an ESP32-P4 v1.3
+  // (Store access fault in ledc_hal_clear_left_off_fade_param, M5Stack Tab5).
+  bool backlight_onoff = false;
 };
 
 struct I2sMicConfig {

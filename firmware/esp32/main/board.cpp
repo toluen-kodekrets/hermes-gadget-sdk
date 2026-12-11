@@ -1774,7 +1774,8 @@ BoardConfig make() {
   b.lcd.height = 1280;
   b.lcd.mirror_x = false;
   b.lcd.mirror_y = false;
-  b.lcd.backlight = 22;  // LEDC, active high
+  b.lcd.backlight = 22;  // active high
+  b.lcd.backlight_onoff = true;  // LEDC faults on this P4 v1.3 with ESP-IDF 6.1
   b.lcd.rst = -1;        // expander 0x43 P4, released by tab5_begin()
   b.lcd.bus.type = LcdBus::Type::Dsi;
   b.lcd.dsi.controller = DsiController::St7121;

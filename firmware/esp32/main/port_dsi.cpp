@@ -481,7 +481,13 @@ bool DsiDisplay::begin(const LcdConfig& cfg, const DsiPanelConfig& dsi) {
   }
 
   // 7. Backlight. Start dark; the core raises it.
-  if (cfg.backlight >= 0) {
+  if (cfg.backlight >= 0 && cfg.backlight_onoff) {
+    gpio_config_t bl = {};
+    bl.pin_bit_mask = 1ULL << cfg.backlight;
+    bl.mode = GPIO_MODE_OUTPUT;
+    gpio_config(&bl);
+    gpio_set_level(static_cast<gpio_num_t>(cfg.backlight), cfg.backlight_invert ? 1 : 0);
+  } else if (cfg.backlight >= 0) {
     ledc_timer_config_t timer = {};
     timer.speed_mode = LEDC_LOW_SPEED_MODE;
     timer.duty_resolution = LEDC_TIMER_10_BIT;
@@ -565,6 +571,11 @@ void DsiDisplay::flush(uint16_t y0, uint16_t y1) {
 
 void DsiDisplay::set_backlight(uint8_t percent) {
   if (cfg_.backlight < 0) return;
+  if (cfg_.backlight_onoff) {
+    const bool on = percent > 0;
+    gpio_set_level(static_cast<gpio_num_t>(cfg_.backlight), on != cfg_.backlight_invert ? 1 : 0);
+    return;
+  }
   const uint32_t duty = (1023u * std::min<uint8_t>(percent, 100)) / 100u;
   ledc_set_duty(LEDC_LOW_SPEED_MODE, static_cast<ledc_channel_t>(kBacklightChannelNum), duty);
   ledc_update_duty(LEDC_LOW_SPEED_MODE, static_cast<ledc_channel_t>(kBacklightChannelNum));
